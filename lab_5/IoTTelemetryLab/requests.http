@@ -1,0 +1,82 @@
+@host = http://localhost:5080
+
+###
+GET {{host}}/api/devices
+
+###
+GET {{host}}/api/devices/1
+
+###
+GET {{host}}/api/devices/9999
+
+###
+GET {{host}}/api/devices/abc
+
+###
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{ "name": "sensor-new" }
+
+###
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{ "name": "sensor-new" }
+
+###
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{ "name": "   " }
+
+###
+PUT {{host}}/api/devices/4
+Content-Type: application/json
+
+{ "name": "sensor-new-renamed" }
+
+###
+GET {{host}}/api/devices/1/readings?take=5
+
+###
+POST {{host}}/api/devices/1/readings
+Content-Type: application/json
+
+{ "value": 25.5 }
+
+###
+POST {{host}}/api/devices/9999/readings
+Content-Type: application/json
+
+{ "value": 25.5 }
+
+###
+DELETE {{host}}/api/devices/4
+
+###
+DELETE {{host}}/api/devices/4
+
+###
+GET {{host}}/ping
+
+###
+GET {{host}}/api/stats/axes
+
+###
+GET {{host}}/api/devices/above-threshold?axis=X&threshold=5
+
+###
+GET {{host}}/api/devices/above-threshold?axis=Y&threshold=5
+
+###
+GET {{host}}/api/devices/above-threshold?axis=Z&threshold=5
+
+###
+GET {{host}}/api/devices/above-threshold?axis=X&threshold=1000
+
+###
+GET {{host}}/api/stats/axes/unknown
+
+###
+GET {{host}}/api/devices/9999/readings
