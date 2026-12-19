@@ -168,10 +168,6 @@ Content-Type: application/json
 { "value": {{validValue}}, "timestamp": "2099-01-01T00:00:00Z", "axis": "X" }
 
 ###
-GET {{host}}/api/diagnostics/error
-Authorization: Bearer {{loginAdmin.response.body.$.token}}
-
-###
 PUT {{host}}/api/devices/1
 Authorization: Bearer {{loginAdmin.response.body.$.token}}
 Content-Type: application/json
