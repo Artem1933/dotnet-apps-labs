@@ -1,0 +1,309 @@
+@host = http://localhost:5080
+@validValue = 5
+
+###
+# @name loginAdmin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "admin", "password": "Admin#12345" }
+
+###
+# @name loginUser
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "user", "password": "User#12345" }
+
+###
+# @name loginOperator
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "operator", "password": "Operator#12345" }
+
+###
+GET {{host}}/api/devices
+
+###
+GET {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/1
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/9999
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/abc
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+# @name createDevice
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-new" }
+
+###
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-new" }
+
+###
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "   " }
+
+###
+PUT {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-new-renamed" }
+
+###
+GET {{host}}/api/devices/1/readings?take=5
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "X" }
+
+###
+POST {{host}}/api/devices/9999/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "X" }
+
+###
+DELETE {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+DELETE {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/stats/axes
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/above-threshold?axis=X&threshold=5
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/above-threshold?axis=Y&threshold=5
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/above-threshold?axis=Z&threshold=5
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/above-threshold?axis=X&threshold=1000
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/stats/axes/unknown
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/9999/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{}
+
+###
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-07" }
+
+###
+GET {{host}}/api/devices/1/readings?take=0
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+GET {{host}}/api/devices/1/readings?take=1000
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "axis": "X" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": 1000000, "axis": "X" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "timestamp": "2099-01-01T00:00:00Z", "axis": "X" }
+
+###
+GET {{host}}/api/diagnostics/error
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+PUT {{host}}/api/devices/1
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-12" }
+
+###
+PUT {{host}}/api/devices/1
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-07-renamed" }
+
+###
+PUT {{host}}/api/devices/1
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "sensor-07" }
+
+###
+PUT {{host}}/api/devices/9999
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "missing" }
+
+###
+DELETE {{host}}/api/devices/9999
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "admin", "password": "wrong" }
+
+###
+GET {{host}}/api/devices
+Authorization: Bearer {{loginUser.response.body.$.token}}
+
+###
+POST {{host}}/api/devices
+Authorization: Bearer {{loginUser.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "from-user" }
+
+###
+# @name createAdminDevice
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "from-admin" }
+
+###
+DELETE {{host}}/api/devices/{{createAdminDevice.response.body.$.id}}
+Authorization: Bearer {{loginUser.response.body.$.token}}
+
+###
+DELETE {{host}}/api/devices/{{createAdminDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+###
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "userName": "newuser", "password": "Passw0rd1", "confirmPassword": "Passw0rd2" }
+
+###
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "userName": "newuser", "password": "abc1", "confirmPassword": "abc1" }
+
+###
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "userName": "newuser", "password": "Passw0rd1", "confirmPassword": "Passw0rd1" }
+
+###
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "userName": "newuser", "password": "Passw0rd1", "confirmPassword": "Passw0rd1" }
+
+###
+POST {{host}}/api/devices/1/readings
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "X" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginUser.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "X" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginOperator.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "Z" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginOperator.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "Y" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "Z" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}}, "axis": "Q" }
+
+###
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{ "value": {{validValue}} }
